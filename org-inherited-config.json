@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Account-wide policy for the Mend-hosted Renovate app, which replaced the self-hosted Mend CE",
+    "and its global config (srv-apps services/renovate/config.js) on the GitHub-primary repos (HL-804).",
+    "Repos on forgejo.lepaux.com use renovate-forge and its config.js instead. Repo config overrides this file."
+  ],
+  "onboarding": false,
+  "requireConfig": "required",
+  "rebaseWhen": "conflicted",
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Automerge non-major updates once every status check is green (operator policy 2026-09-27, HL-130). A repo without CI never automerges, and majors always wait for a human.",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest", "lockFileMaintenance"],
+      "automerge": true
+    },
+    {
+      "description": "Never automerge a runtime image: under the fleet tag policy only pinned services carry a version Renovate can bump, and a human merges those (Kanidm 1.9 -> 1.11 automerged unreviewed on 2026-09-27).",
+      "matchManagers": ["docker-compose"],
+      "automerge": false
+    }
+  ]
+}
